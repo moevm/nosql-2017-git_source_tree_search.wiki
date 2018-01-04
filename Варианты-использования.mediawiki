@@ -1,0 +1,146 @@
+# Варианты использования
+Сценарии использования
+
+
+{| style="border-spacing:0;width:15.928cm;"
+|-
+| style="background-color:#f2f2f2;border-top:1.5pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | ID варианта использования:
+| style="background-color:#f2f2f2;border-top:1.5pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | UC-1.0 Инициализация
+|-
+| style="background-color:#f2f2f2;border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Наименование варианта использования:
+| style="background-color:#f2f2f2;border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Инициализация проекта для работы с программой
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Действующее лицо (Actors):
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Пользователь
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Описание:
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Подготовка проекта для работы программы
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Триггер:
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Пользователь хочет использовать программу для работы с определенным проектом
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Предусловия:
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | 1. Программа установлена
+
+2. Пользователь находится в корневой директории проекта, который будет проинициализирован
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Постусловия:
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | # <div style="margin-left:1.27cm;margin-right:0cm;">Проект готов для использования данной программы</div>
+# <div style="margin-left:1.27cm;margin-right:0cm;">Создана база данных с данными о проекте</div>
+
+
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Основной сценарий:
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | 1. Пользователь вызывает программу, без передачи аргументов.
+
+2. Программа рекурсивно выполняет поиск всех поддерживаемых файлов, заносит информацию о них в базу данных.
+
+3. С помощью Java Reflection API заносится “слепок” текущего состояния проекта (создается бд, вносится информация о тестах/функциях и тд)
+
+4. Создается файл в корне проекта, который содержит информацию, необходимую для работы программы (в т.ч бд) и указывающий на то, что данный проект проинициализирован.
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Альтернативные сценарии:
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | 2b. Если проект уже проинициализирован выводится сообщение об этом и программа завершается
+
+2c. Если проект содержит только неподдерживаемые типы файлов, то выводится сообщение об этом и программа завершается.
+
+
+
+|-
+|}
+
+
+
+
+
+
+
+
+
+
+
+{| style="border-spacing:0;width:15.875cm;"
+|-
+| style="background-color:#f2f2f2;border-top:1.5pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | ID варианта использования:
+| style="background-color:#f2f2f2;border-top:1.5pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | UC-2.0 Просмотр статуса
+|-
+| style="background-color:#f2f2f2;border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Наименование варианта использования:
+| style="background-color:#f2f2f2;border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Status
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Действующее лицо (Actors):
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Пользователь
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Описание:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Просмотр состояния проекта с точки зрения использования данной программы
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Триггер:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Пользователь хочет узнать в каком состоянии находится проект
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Предусловия:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Программа установлена
+
+2. Пользователь находится в корневой директории проекта
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Постусловия:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 4. Пользователь получил информацию о том, в каком состоянии находится проект.
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Основной сценарий:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Пользователь вызывает программу с аргументом status
+
+2. Выводится сообщение о текущем статусе проекта (не проинициализирован, нет изменений, есть изменения, поврежден)
+
+2а. Если не найден файл с базой данных (полученный на этапе инициализации), выводится статус проекта: не проинициализирован. Сценарий завершен.
+
+2б. Анализируются все файлы проекта, после сравнения со слепком из бд, выводится статус: есть изменения или нет изменений.
+
+2в. При анализе файла проекта произошла ошибка, выводится статус поврежден
+|-
+|}
+
+
+
+
+
+{| style="border-spacing:0;width:15.875cm;"
+|-
+| style="background-color:#f2f2f2;border-top:1.5pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | ID варианта использования:
+| style="background-color:#f2f2f2;border-top:1.5pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | UC-3.0 Предсказание фейлов
+|-
+| style="background-color:#f2f2f2;border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Наименование варианта использования:
+| style="background-color:#f2f2f2;border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Предсказание тестов, которые могут быть провалены при коммите данных изменений.в
+|-
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Действующее лицо (Actors):
+| style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Пользователь
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Описание:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Предсказание тестов, которые могут быть провалены при коммите данных изменений.
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Триггер:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | Пользователь хочет узнать, какие тесты следует проверить, перед коммитом данных изменений.
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Предусловия:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Программа установлена
+
+2. Пользователь находится в корневой директории проекта
+
+3. Проект проинициализирован
+
+4. Проект имеет статус “есть изменения”
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Постусловия:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 4. Пользователь получил информацию о том, какие тесты находятся в “зоне риска”, то есть потенциально могут провалится при коммите данных изменений. 
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Основной сценарий:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Пользователь вызывает программу с аргументом predict
+
+2. Из БД собираются данные по истории изменений тех классов/функций, которые были изменены. Для каждого теста, который был провален после коммита, в котором была изменена функция или класс, добавляются баллы. 3. Выводятся те тесты, которые набрали количество баллов, превышающее заданный в конфигурации программы лимит для отображения, с их баллами в порядке убывания баллов “угрозы”.
+
+4. При этом производится окраска тестов по уровню “угрозы”. Красный, оранжевый, желтый, зеленый. Соответствие диапазона баллов и цвета окраски задается в конфигурации приложения.
+|-
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Альтернативные сценарии:
+| style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 3. Нет данных для отображения (в БД нет тестов, нет удовлетворяющий коммитов и тд)
+
+4. Выводится сообщение о том, что таких 
+|-
+|}
+
