@@ -32,11 +32,11 @@
 |-
 | style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Основной сценарий:
 | style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | 1. Пользователь вызывает программу, без передачи аргументов.
-
+<br>
 2. Программа рекурсивно выполняет поиск всех поддерживаемых файлов, заносит информацию о них в базу данных.
-
+<br>
 3. С помощью Java Reflection API заносится “слепок” текущего состояния проекта (создается бд, вносится информация о тестах/функциях и тд)
-
+<br>
 4. Создается файл в корне проекта, который содержит информацию, необходимую для работы программы (в т.ч бд) и указывающий на то, что данный проект проинициализирован.
 |-
 | style="border-top:0.85pt solid #000001;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:0.85pt solid #000001;padding-top:0cm;padding-bottom:0cm;padding-left:0.206cm;padding-right:0.191cm;" | Альтернативные сценарии:
@@ -86,13 +86,13 @@
 |-
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Основной сценарий:
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Пользователь вызывает программу с аргументом status
-
+<br>
 2. Выводится сообщение о текущем статусе проекта (не проинициализирован, нет изменений, есть изменения, поврежден)
-
+<br>
 2а. Если не найден файл с базой данных (полученный на этапе инициализации), выводится статус проекта: не проинициализирован. Сценарий завершен.
-
+<br>
 2б. Анализируются все файлы проекта, после сравнения со слепком из бд, выводится статус: есть изменения или нет изменений.
-
+<br>
 2в. При анализе файла проекта произошла ошибка, выводится статус поврежден
 |-
 |}
@@ -120,11 +120,11 @@
 |-
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Предусловия:
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Программа установлена
-
+<br>
 2. Пользователь находится в корневой директории проекта
-
+<br>
 3. Проект проинициализирован
-
+<br>
 4. Проект имеет статус “есть изменения”
 |-
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Постусловия:
@@ -132,10 +132,11 @@
 |-
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Основной сценарий:
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:0.85pt solid #000001;border-right:1.5pt solid #000001;padding:0.176cm;" | 1. Пользователь вызывает программу с аргументом predict
-
+<br>
 2. Из БД собираются данные по истории изменений тех классов/функций, которые были изменены. Для каждого теста, который был провален после коммита, в котором была изменена функция или класс, добавляются баллы. 
+<br>
 3. Выводятся те тесты, которые набрали количество баллов, превышающее заданный в конфигурации программы лимит для отображения, с их баллами в порядке убывания баллов “угрозы”.
-
+<br>
 4. При этом производится окраска тестов по уровню “угрозы”. Красный, оранжевый, желтый, зеленый. Соответствие диапазона баллов и цвета окраски задается в конфигурации приложения.
 |-
 | style="border-top:none;border-bottom:0.85pt solid #000001;border-left:1.5pt solid #000001;border-right:none;padding:0.176cm;" | Альтернативные сценарии:
